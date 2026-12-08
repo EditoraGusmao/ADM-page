@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publicar obra</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+
+<body>
+<div class="wrap">
+  <h1>Publicar nova obra</h1>
+  <p class="sub">Preencha as informações, envie as páginas e adicione etiquetas para facilitar a busca.</p>
+
+  <div id="errors" class="errors" hidden></div>
+
+  <section class="card">
+    <h2>1. Informações da obra</h2>
+    <p class="hint">O título é obrigatório. Os demais campos ajudam o leitor a encontrar e entender a obra.</p>
+    <div class="field">
+      <label for="title">Título <span class="count" id="titleCount">0/120</span></label>
+      <input type="text" id="title" maxlength="120" placeholder="Ex.: A Cidade das Sombras" autocomplete="off">
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="author">Autor(es)</label>
+        <input type="text" id="author" maxlength="120" placeholder="Nome do autor ou do estúdio" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="format">Formato</label>
+        <select id="format">
+          <option value="manga">Mangá</option>
+          <option value="quadrinho">Quadrinho / HQ</option>
+          <option value="webtoon">Webtoon (rolagem vertical)</option>
+          <option value="livro">Livro ilustrado</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="synopsis">Sinopse <span class="count" id="synCount">0/1000</span></label>
+      <textarea id="synopsis" maxlength="1000" placeholder="Conte brevemente do que se trata a obra."></textarea>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label>Capa</label>
+      <div class="cover-box">
+        <div class="cover-preview" id="coverPreview">Sem capa</div>
+        <div>
+          <input type="file" id="coverInput" accept="image/*" class="sr">
+          <div class="row">
+            <button type="button" id="coverBtn">Escolher capa</button>
+            <button type="button" id="coverRemove" class="danger" hidden>Remover</button>
+          </div>
+          <p class="hint" style="margin:8px 0 0;font-size:.85rem;color:var(--muted)">Proporção recomendada 2:3 (ex.: 800×1200).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Conteúdo</h2>
+    <p class="hint">Obras curtas (one-shot) ficam só com páginas. Obras longas podem ser divididas em capítulos.</p>
+    <label class="switch" for="hasChapters">
+      <input type="checkbox" id="hasChapters">
+      <div><b>Esta obra tem capítulos</b><span>Ative para organizar as páginas em capítulos.</span></div>
+    </label>
+    <div id="content" style="margin-top:16px"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Etiquetas</h2>
+    <p class="hint">Use palavras que o leitor digitaria na busca: gênero, tema, público, época. Pressione Enter ou vírgula para adicionar.</p>
+    <div class="tags-box" id="tagsBox">
+      <span id="tagChips" style="display:contents"></span>
+      <input type="text" id="tagInput" placeholder="Digite uma etiqueta…" autocomplete="off" aria-label="Nova etiqueta">
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:6px">
+      <span class="info" style="color:var(--muted);font-size:.85rem" id="tagCount">0/20</span>
+    </div>
+    <div class="suggest" id="suggest" aria-label="Sugestões de etiquetas"></div>
+  </section>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <div class="info" id="summary">Nenhuma página</div>
+    <div class="row">
+      <button type="button" id="draftBtn">Salvar rascunho</button>
+      <button type="button" id="publishBtn" class="primary">Publicar obra</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <h2 id="dlgTitle" style="margin-top:0"></h2>
+  <div id="dlgBody"></div>
+  <form method="dialog" style="margin-top:14px;text-align:right"><button class="primary">Fechar</button></form>
+</dialog>
+
+<script src="publicar-obra.js"></script>
+</body>
+</html>
